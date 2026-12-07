@@ -62,8 +62,17 @@ const portfolioData = {
         }
     ],
 
-    // --- CATEGORIZED CERTIFICATES (All 23 Standardized to .pdf) ---
+    // --- CATEGORIZED CERTIFICATES (All 24 Standardized to .pdf) ---
     certificates: [
+        // NPTEL
+        {
+            title: "Programming in Java (Elite + Silver)",
+            category: "NPTEL",
+            issuer: "NPTEL (IIT Kharagpur)",
+            date: "Jul–Oct 2026",
+            details: "84% Score (12-Week Course, 4 Credits) • Roll No: NPTEL26CS153S1681605039",
+            fileUrl: "certificates/nptel/programming-in-java.pdf"
+        },
         // NASSCOM
         {
             title: "Digital Engineering (Gold Category)",
