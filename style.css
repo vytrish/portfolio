@@ -3,7 +3,8 @@
    Locked Tokens:
      - 3 Colors: #0B0C0E (bg), #EAE6DF (fg), #C4A47C (accent)
      - 2 Fonts:  Plus Jakarta Sans (sans), JetBrains Mono (mono)
-     - 1 Scale:  Major Third (1.25x) modular scale from 1rem
+     - 3 Text Sizes: 124px headline, 30px body, 26px label
+     - 8px Grid Gaps: 8, 16, 24, 32, 48
    ========================================================= */
 
 :root {
@@ -21,15 +22,10 @@
     --fg-muted: rgba(234, 230, 223, 0.68);
     --fg-subtle: rgba(234, 230, 223, 0.46);
 
-    /* 1 Locked Scaling Method — Major Third (1.25x) */
-    --step--1: 0.8rem;     /* 12.8px */
-    --step-0: 1rem;        /* 16.0px */
-    --step-1: 1.25rem;     /* 20.0px */
-    --step-2: 1.563rem;    /* 25.0px */
-    --step-3: 1.953rem;    /* 31.3px */
-    --step-4: 2.441rem;    /* 39.1px */
-    --step-5: 3.052rem;    /* 48.8px */
-    --step-6: 3.815rem;    /* 61.0px */
+    /* 3 Locked Text Sizes (exact on desktop) */
+    --text-headline: 124px;
+    --text-body: 30px;
+    --text-label: 26px;
 
     /* 8px Spacing Grid (5 Locked Gaps) */
     --gap-1: 8px;          /* gap-2  */
@@ -41,7 +37,6 @@
 
 /* Base Reset */
 html {
-    font-size: 16px;
     background-color: var(--bg);
     color: var(--fg);
 }
@@ -50,8 +45,34 @@ body {
     background-color: var(--bg);
     color: var(--fg);
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: var(--step-0);
-    line-height: 1.6;
+    font-size: var(--text-body);
+    line-height: 1.4;
+}
+
+/* Exact 3 Text Size Utilities */
+.type-headline {
+    font-size: var(--text-headline);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+}
+
+.type-body {
+    font-size: var(--text-body);
+    line-height: 1.4;
+}
+
+.type-label {
+    font-size: var(--text-label);
+    line-height: 1.25;
+}
+
+/* Prevent horizontal overflow on small screens while keeping exact desktop values */
+@media (max-width: 1023px) {
+    :root {
+        --text-headline: clamp(3rem, 11vw, 96px);
+        --text-body: clamp(1.125rem, 2.8vw, 26px);
+        --text-label: clamp(0.95rem, 2.2vw, 22px);
+    }
 }
 
 /* Custom Scrollbar (strictly 3 colors) */

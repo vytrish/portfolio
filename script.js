@@ -1,6 +1,7 @@
 // =========================================================
 // VYSHNAV M — DYNAMIC PORTFOLIO RENDERING ENGINE
-// Strictly uses the 3 locked colors, 2 fonts & 1.25x scale
+// Strictly uses: 3 colors, 2 fonts, 3 text sizes (124/30/26),
+// and 8px grid gaps (8, 16, 24, 32, 48)
 // =========================================================
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -41,18 +42,18 @@ document.addEventListener("DOMContentLoaded", () => {
     skillsContainer.innerHTML = skillCategories.map(cat => {
         const items = skills[cat.key] || [];
         return `
-            <div class="surface-card hover-card p-6 rounded-2xl flex flex-col justify-between">
+            <div class="surface-card hover-card p-8 rounded-2xl flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center gap-2 mb-5 pb-3 border-b border-fg/10">
-                        <div class="w-9 h-9 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-s-1">
+                    <div class="flex items-center gap-4 mb-6 pb-4 border-b border-fg/10">
+                        <div class="w-12 h-12 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent type-label shrink-0">
                             <i class="${cat.icon}"></i>
                         </div>
-                        <h3 class="font-semibold text-fg text-s0">${cat.title}</h3>
+                        <h3 class="font-semibold text-fg type-body">${cat.title}</h3>
                     </div>
-                    <ul class="space-y-2">
+                    <ul class="space-y-4">
                         ${items.map(skill => `
-                            <li class="flex items-center gap-2 text-s-1 text-fg/80 bg-bg/60 px-3.5 py-2.5 rounded-xl border border-fg/10">
-                                <i class="${skill.icon} text-accent w-5 text-center"></i>
+                            <li class="flex items-center gap-4 type-label text-fg/80 bg-bg/60 px-4 py-3 rounded-xl border border-fg/10">
+                                <i class="${skill.icon} text-accent w-8 text-center shrink-0"></i>
                                 <span class="font-medium">${skill.name}</span>
                             </li>
                         `).join("")}
@@ -66,31 +67,31 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("projects-github-more").href = profile.github;
     const projectsGrid = document.getElementById("projects-grid");
     projectsGrid.innerHTML = projects.map(project => `
-        <div class="surface-card hover-card p-7 rounded-2xl flex flex-col justify-between">
+        <div class="surface-card hover-card p-8 rounded-2xl flex flex-col justify-between gap-6">
             <div>
-                <div class="flex items-center justify-between mb-5">
-                    <div class="w-11 h-11 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-s0">
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent type-label shrink-0">
                         <i class="fas fa-folder-open"></i>
                     </div>
                     <div class="flex items-center gap-4">
                         ${project.githubUrl ? `
-                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" class="text-fg/55 hover:text-accent transition-colors text-s1">
+                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" class="text-fg/55 hover:text-accent transition-colors type-label">
                                 <i class="fab fa-github"></i>
                             </a>
                         ` : ""}
                         ${project.liveUrl && project.liveUrl !== "#" ? `
-                            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="Live Preview" class="text-fg/55 hover:text-accent transition-colors text-s0">
+                            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="Live Preview" class="text-fg/55 hover:text-accent transition-colors type-label">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         ` : ""}
                     </div>
                 </div>
-                <h3 class="text-s1 font-semibold text-fg mb-3">${project.title}</h3>
-                <p class="text-fg/65 text-s0 mb-6">${project.description}</p>
+                <h3 class="type-body font-semibold text-fg mb-4">${project.title}</h3>
+                <p class="text-fg/65 type-body">${project.description}</p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-fg/10">
+            <div class="flex flex-wrap gap-4 pt-6 border-t border-fg/10">
                 ${project.tech.map(t => `
-                    <span class="px-3 py-1 rounded-lg bg-bg/70 text-accent font-mono text-s-1 border border-fg/10">
+                    <span class="px-4 py-2 rounded-lg bg-bg/70 text-accent font-mono type-label border border-fg/10">
                         ${t}
                     </span>
                 `).join("")}
@@ -169,9 +170,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "bg-bg/20 text-bg"
                 : "bg-fg/5 text-fg/60";
             return `
-                <button data-category="${category}" class="filter-btn ${isActive} px-4 py-2 rounded-xl border text-s-1 font-mono flex items-center gap-2">
+                <button data-category="${category}" class="filter-btn ${isActive} px-4 py-2 rounded-xl border type-label font-mono flex items-center gap-2">
                     <span>${category}</span>
-                    <span class="px-1.5 py-0.5 rounded-md ${countStyle}">${count}</span>
+                    <span class="px-2 py-1 rounded-md ${countStyle}">${count}</span>
                 </button>
             `;
         }).join("");
@@ -191,26 +192,26 @@ document.addEventListener("DOMContentLoaded", () => {
             : certificates.filter(c => c.category === selectedCategory);
 
         certGrid.innerHTML = filtered.map((cert, index) => `
-            <div style="animation-delay: ${index * 30}ms" class="cert-card-animate surface-card hover-card p-6 rounded-2xl flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-2.5 py-1 rounded-lg text-s-1 font-mono font-medium border bg-accent/10 text-accent border-accent/30">
+            <div style="animation-delay: ${index * 30}ms" class="cert-card-animate surface-card hover-card p-8 rounded-2xl flex flex-col justify-between gap-6">
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-4 py-1 rounded-lg type-label font-mono font-medium border bg-accent/10 text-accent border-accent/30">
                             ${cert.category}
                         </span>
-                        <span class="text-s-1 font-mono text-fg/45">${cert.date}</span>
+                        <span class="type-label font-mono text-fg/45">${cert.date}</span>
                     </div>
-                    <h3 class="text-s0 font-semibold text-fg mb-2">${cert.title}</h3>
-                    <p class="text-s-1 text-fg/60 mb-1">Issued by <span class="text-fg/85 font-medium">${cert.issuer}</span></p>
-                    <p class="text-s-1 text-fg/45 font-mono mt-2">${cert.details}</p>
+                    <h3 class="type-body font-semibold text-fg">${cert.title}</h3>
+                    <p class="type-label text-fg/60">Issued by <span class="text-fg/85 font-medium">${cert.issuer}</span></p>
+                    <p class="type-label text-fg/45 font-mono break-words">${cert.details}</p>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-fg/10 flex items-center justify-between gap-2">
-                    <button data-cert-index="${index}" class="view-cert-btn inline-flex items-center gap-2 text-s-1 font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
+                <div class="pt-6 border-t border-fg/10 flex items-center justify-between gap-4">
+                    <button data-cert-index="${index}" class="view-cert-btn inline-flex items-center gap-2 type-label font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
                         <i class="fas fa-eye"></i>
                         <span>View Certificate</span>
                     </button>
 
-                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="text-s-1 font-mono text-fg/50 hover:text-accent transition-colors">
+                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="type-label font-mono text-fg/50 hover:text-accent transition-colors">
                         <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>

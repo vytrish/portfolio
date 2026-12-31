@@ -28,16 +28,6 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    fontSize: {
-                        's-1': ['0.8rem', { lineHeight: '1.5' }],
-                        's0': ['1rem', { lineHeight: '1.6' }],
-                        's1': ['1.25rem', { lineHeight: '1.45' }],
-                        's2': ['1.563rem', { lineHeight: '1.3' }],
-                        's3': ['1.953rem', { lineHeight: '1.2' }],
-                        's4': ['2.441rem', { lineHeight: '1.15' }],
-                        's5': ['3.052rem', { lineHeight: '1.08' }],
-                        's6': ['3.815rem', { lineHeight: '1.04' }],
                     }
                 }
             }
@@ -54,29 +44,29 @@
 
     <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 right-0 z-40 bg-bg/85 backdrop-blur-xl border-b border-fg/10 transition-colors duration-300">
-        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="#" class="font-mono font-semibold text-s0 tracking-wider flex items-center gap-2 group">
-                <span class="w-8 h-8 rounded-lg border border-accent/50 bg-accent/10 flex items-center justify-center text-accent font-semibold group-hover:bg-accent group-hover:text-bg transition-colors">V</span>
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+            <a href="#" class="font-mono font-semibold type-label tracking-wider flex items-center gap-2 group shrink-0">
+                <span class="w-10 h-10 rounded-lg border border-accent/50 bg-accent/10 flex items-center justify-center text-accent font-semibold group-hover:bg-accent group-hover:text-bg transition-colors">V</span>
                 <span class="text-fg group-hover:text-accent transition-colors">VYSHNAV<span class="text-accent">.M</span></span>
             </a>
 
             <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center space-x-8 text-s-1 font-mono text-fg/70">
+            <nav class="hidden lg:flex items-center gap-8 type-label font-mono text-fg/70">
                 <a href="#about" class="hover:text-accent transition-colors">About</a>
                 <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
                 <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
-                <a href="#certifications" class="hover:text-accent transition-colors">Certifications</a>
-                <a href="#contact" class="px-4 py-2 rounded-lg bg-accent/10 text-accent border border-accent/40 hover:bg-accent hover:text-bg font-medium transition-colors">Contact</a>
+                <a href="#certifications" class="hover:text-accent transition-colors">Certs</a>
+                <a href="#contact" class="px-6 py-2 rounded-lg bg-accent/10 text-accent border border-accent/40 hover:bg-accent hover:text-bg font-medium transition-colors">Contact</a>
             </nav>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-fg/80 hover:text-accent text-s1 focus:outline-none transition-colors" aria-label="Toggle Menu">
+            <button id="mobile-menu-btn" class="lg:hidden text-fg/80 hover:text-accent type-label focus:outline-none transition-colors" aria-label="Toggle Menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-bg border-b border-fg/10 px-6 py-5 space-y-4 text-s-1 font-mono text-fg/75">
+        <div id="mobile-menu" class="hidden lg:hidden bg-bg border-b border-fg/10 px-6 py-6 space-y-4 type-label font-mono text-fg/75">
             <a href="#about" class="block hover:text-accent transition-colors mobile-link">About</a>
             <a href="#skills" class="block hover:text-accent transition-colors mobile-link">Skills</a>
             <a href="#projects" class="block hover:text-accent transition-colors mobile-link">Projects</a>
@@ -86,59 +76,59 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center pt-28 pb-20 px-6 relative z-10">
-        <div class="max-w-4xl mx-auto text-center">
+    <section class="min-h-screen flex items-center justify-center pt-32 pb-20 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto text-center">
             <!-- Dynamic College & Batch Status Pill -->
-            <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-fg/[0.03] border border-fg/15 text-s-1 font-mono text-accent mb-8">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-accent"></span>
-                <span id="hero-status-pill">Loading status...</span>
+            <div class="inline-flex items-center gap-2 py-2 px-6 rounded-full bg-fg/[0.03] border border-fg/15 type-label font-mono text-accent mb-12 max-w-full">
+                <span class="w-2 h-2 rounded-full bg-accent pulse-accent shrink-0"></span>
+                <span id="hero-status-pill" class="break-words">Loading status...</span>
             </div>
 
-            <h1 class="text-s4 sm:text-s5 md:text-s6 font-bold tracking-tight mb-6 text-fg">
+            <h1 class="type-headline font-bold mb-8 text-fg">
                 Hi, I'm <span id="hero-name" class="text-accent">Vyshnav M</span>
             </h1>
 
-            <p id="hero-headline" class="text-s0 md:text-s1 text-fg/70 max-w-3xl mx-auto mb-12 font-normal">
+            <p id="hero-headline" class="type-body text-fg/70 max-w-5xl mx-auto mb-12 font-normal">
                 Loading headline...
             </p>
 
             <!-- Hero Action Buttons -->
             <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
-                <a href="#projects" class="bg-accent hover:bg-accent/90 text-bg font-semibold text-s0 px-7 py-3.5 rounded-xl transition-colors flex items-center gap-2">
+                <a href="#projects" class="bg-accent hover:bg-accent/90 text-bg font-semibold type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
                     <span>Explore Projects</span>
-                    <i class="fas fa-arrow-right text-s-1"></i>
+                    <i class="fas fa-arrow-right"></i>
                 </a>
-                <a href="#certifications" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium text-s0 px-7 py-3.5 rounded-xl transition-colors flex items-center gap-2">
-                    <i class="fas fa-certificate text-accent text-s-1"></i>
+                <a href="#certifications" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
+                    <i class="fas fa-certificate text-accent"></i>
                     <span>View <span id="hero-cert-count">24</span> Certifications</span>
                 </a>
-                <div class="flex items-center gap-4 ml-0 sm:ml-2">
-                    <a id="hero-github" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-12 h-12 rounded-xl surface-card flex items-center justify-center text-fg/75 hover:text-accent hover:border-accent/50 transition-colors text-s1">
+                <div class="flex items-center gap-4">
+                    <a id="hero-github" href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-16 h-16 rounded-xl surface-card flex items-center justify-center text-fg/75 hover:text-accent hover:border-accent/50 transition-colors type-label">
                         <i class="fab fa-github"></i>
                     </a>
-                    <a id="hero-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-12 h-12 rounded-xl surface-card flex items-center justify-center text-fg/75 hover:text-accent hover:border-accent/50 transition-colors text-s1">
+                    <a id="hero-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-16 h-16 rounded-xl surface-card flex items-center justify-center text-fg/75 hover:text-accent hover:border-accent/50 transition-colors type-label">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
                 </div>
             </div>
 
             <!-- Quick Metric Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8 border-t border-fg/10">
-                <div class="p-4 rounded-xl bg-fg/[0.025] border border-fg/10">
-                    <div id="stat-degree" class="text-s1 font-semibold text-accent font-mono">BCA Analytics</div>
-                    <div class="text-s-1 text-fg/55 mt-1 font-mono">Degree</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto pt-12 border-t border-fg/10">
+                <div class="p-6 rounded-xl bg-fg/[0.025] border border-fg/10">
+                    <div id="stat-degree" class="type-body font-semibold text-accent font-mono">BCA Analytics</div>
+                    <div class="type-label text-fg/55 mt-2 font-mono">Degree</div>
                 </div>
-                <div class="p-4 rounded-xl bg-fg/[0.025] border border-fg/10">
-                    <div id="stat-certs" class="text-s2 font-semibold text-accent font-mono">24</div>
-                    <div class="text-s-1 text-fg/55 mt-1 font-mono">Certificates</div>
+                <div class="p-6 rounded-xl bg-fg/[0.025] border border-fg/10">
+                    <div id="stat-certs" class="type-body font-semibold text-accent font-mono">24</div>
+                    <div class="type-label text-fg/55 mt-2 font-mono">Certificates</div>
                 </div>
-                <div class="p-4 rounded-xl bg-fg/[0.025] border border-fg/10">
-                    <div class="text-s1 font-semibold text-accent font-mono">Elite+Silver</div>
-                    <div class="text-s-1 text-fg/55 mt-1 font-mono">NPTEL Java</div>
+                <div class="p-6 rounded-xl bg-fg/[0.025] border border-fg/10">
+                    <div class="type-body font-semibold text-accent font-mono">Elite+Silver</div>
+                    <div class="type-label text-fg/55 mt-2 font-mono">NPTEL Java</div>
                 </div>
-                <div class="p-4 rounded-xl bg-fg/[0.025] border border-fg/10">
-                    <div id="stat-batch" class="text-s1 font-semibold text-accent font-mono">2025–2028</div>
-                    <div class="text-s-1 text-fg/55 mt-1 font-mono">Academic Batch</div>
+                <div class="p-6 rounded-xl bg-fg/[0.025] border border-fg/10">
+                    <div id="stat-batch" class="type-body font-semibold text-accent font-mono">2025–2028</div>
+                    <div class="type-label text-fg/55 mt-2 font-mono">Batch</div>
                 </div>
             </div>
         </div>
@@ -146,21 +136,21 @@
 
     <!-- About & Academic Profile Section -->
     <section id="about" class="py-24 px-6 section-divider relative z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-12 gap-12 items-center">
-                <!-- Left Column: Bio -->
-                <div class="md:col-span-7 space-y-6">
-                    <div class="font-mono text-s-1 uppercase tracking-widest text-accent font-medium">
-                        01 / About & Education
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 gap-12 items-start">
+                <!-- Bio -->
+                <div class="space-y-6">
+                    <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
+                        01 / About &amp; Education
                     </div>
-                    <h2 class="text-s3 md:text-s4 font-bold text-fg tracking-tight">
-                        Bridging Data Analytics & Clean Software Engineering
+                    <h2 class="type-headline font-bold text-fg">
+                        Data &amp; Software
                     </h2>
-                    <p id="about-description" class="text-fg/70 text-s0">
+                    <p id="about-description" class="text-fg/70 type-body max-w-5xl">
                         Loading bio...
                     </p>
-                    <div class="pt-3 flex flex-wrap gap-4">
-                        <a id="about-credly-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-s-1 font-mono font-medium text-accent hover:text-fg transition-colors">
+                    <div class="pt-4">
+                        <a id="about-credly-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 type-label font-mono font-medium text-accent hover:text-fg transition-colors">
                             <i class="fas fa-award"></i>
                             <span>View Official Credly Badge Wallet</span>
                             <i class="fas fa-external-link-alt"></i>
@@ -168,41 +158,39 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Education Record Card -->
-                <div class="md:col-span-5">
-                    <div class="surface-card p-7 rounded-2xl relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-fg/10">
-                            <div class="flex items-center gap-4">
-                                <div class="w-10 h-10 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent">
-                                    <i class="fas fa-graduation-cap text-s0"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-semibold text-fg text-s0">Education Profile</h3>
-                                    <p class="text-s-1 text-fg/50 font-mono">Academic Details</p>
-                                </div>
+                <!-- Education Record Card -->
+                <div class="surface-card p-8 rounded-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b border-fg/10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent type-label">
+                                <i class="fas fa-graduation-cap"></i>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full text-s-1 font-mono bg-accent/10 text-accent border border-accent/30">
-                                Undergrad
-                            </span>
+                            <div>
+                                <h3 class="font-semibold text-fg type-body">Education Profile</h3>
+                                <p class="type-label text-fg/50 font-mono">Academic Details</p>
+                            </div>
                         </div>
+                        <span class="px-4 py-2 rounded-full type-label font-mono bg-accent/10 text-accent border border-accent/30">
+                            Undergrad
+                        </span>
+                    </div>
 
-                        <div class="space-y-4 text-s-1">
-                            <div class="flex justify-between gap-4 py-2 border-b border-fg/10">
-                                <span class="text-fg/55 font-mono">Degree</span>
-                                <span id="card-degree" class="font-semibold text-accent font-mono text-right">BCA Analytics</span>
-                            </div>
-                            <div class="flex justify-between gap-4 py-2 border-b border-fg/10">
-                                <span class="text-fg/55 font-mono">University</span>
-                                <span id="card-university" class="font-medium text-fg text-right max-w-[240px]">Kristu Jayanti (Deemed to be University)</span>
-                            </div>
-                            <div class="flex justify-between gap-4 py-2 border-b border-fg/10">
-                                <span class="text-fg/55 font-mono">Location</span>
-                                <span id="card-location" class="text-fg/80 text-right">Bengaluru, India</span>
-                            </div>
-                            <div class="flex justify-between gap-4 pt-2">
-                                <span class="text-fg/55 font-mono">Batch</span>
-                                <span id="card-batch" class="font-mono font-semibold text-fg text-right">2025 – 2028</span>
-                            </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="py-4 border-b border-fg/10">
+                            <div class="type-label text-fg/55 font-mono mb-2">Degree</div>
+                            <div id="card-degree" class="font-semibold text-accent font-mono type-body">BCA Analytics</div>
+                        </div>
+                        <div class="py-4 border-b border-fg/10">
+                            <div class="type-label text-fg/55 font-mono mb-2">Batch</div>
+                            <div id="card-batch" class="font-mono font-semibold text-fg type-body">2025 – 2028</div>
+                        </div>
+                        <div class="py-4 border-b border-fg/10 md:border-b-0">
+                            <div class="type-label text-fg/55 font-mono mb-2">University</div>
+                            <div id="card-university" class="font-medium text-fg type-body">Kristu Jayanti (Deemed to be University)</div>
+                        </div>
+                        <div class="py-4">
+                            <div class="type-label text-fg/55 font-mono mb-2">Location</div>
+                            <div id="card-location" class="text-fg/80 type-body">Bengaluru, India</div>
                         </div>
                     </div>
                 </div>
@@ -212,16 +200,16 @@
 
     <!-- Categorized Technical Skills Section -->
     <section id="skills" class="py-24 px-6 section-divider bg-fg/[0.015] relative z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="mb-12">
-                <div class="font-mono text-s-1 uppercase tracking-widest text-accent font-medium mb-3">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12 space-y-6">
+                <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
                     02 / Technical Arsenal
                 </div>
-                <h2 class="text-s3 md:text-s4 font-bold text-fg tracking-tight">Core Competencies & Stack</h2>
-                <p class="text-fg/65 mt-3 text-s0">Organized across programming logic, web development, data analytics, and developer tooling.</p>
+                <h2 class="type-headline font-bold text-fg">Skills</h2>
+                <p class="text-fg/65 type-body max-w-4xl">Organized across programming logic, web development, data analytics, and developer tooling.</p>
             </div>
 
-            <div id="skills-container" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Dynamically populated by script.js -->
             </div>
         </div>
@@ -229,21 +217,21 @@
 
     <!-- Featured Projects Section -->
     <section id="projects" class="py-24 px-6 section-divider relative z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <div class="font-mono text-s-1 uppercase tracking-widest text-accent font-medium mb-3">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div class="space-y-6">
+                    <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
                         03 / Practical Work
                     </div>
-                    <h2 class="text-s3 md:text-s4 font-bold text-fg tracking-tight">Featured Projects</h2>
+                    <h2 class="type-headline font-bold text-fg">Projects</h2>
                 </div>
-                <a id="projects-github-more" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-s-1 font-mono text-accent hover:text-fg transition-colors">
+                <a id="projects-github-more" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 type-label font-mono text-accent hover:text-fg transition-colors shrink-0">
                     <span>View GitHub Profile</span>
                     <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
-            <div id="projects-grid" class="grid md:grid-cols-2 gap-8">
+            <div id="projects-grid" class="grid grid-cols-1 gap-8">
                 <!-- Dynamically populated by script.js -->
             </div>
         </div>
@@ -251,16 +239,16 @@
 
     <!-- Categorized Certifications Section -->
     <section id="certifications" class="py-24 px-6 section-divider bg-fg/[0.015] relative z-10">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <div class="font-mono text-s-1 uppercase tracking-widest text-accent font-medium mb-3">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div class="space-y-6">
+                    <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
                         04 / Verified Credentials
                     </div>
-                    <h2 class="text-s3 md:text-s4 font-bold text-fg tracking-tight">Certifications & Industry Credentials</h2>
-                    <p class="text-fg/65 mt-3 text-s0">Click any card to view the certificate document, or verify badges on Credly.</p>
+                    <h2 class="type-headline font-bold text-fg">Certs</h2>
+                    <p class="text-fg/65 type-body max-w-4xl">Click any card to view the certificate document, or verify badges on Credly.</p>
                 </div>
-                <a id="cert-credly-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bg border border-fg/15 hover:border-accent/50 text-s-1 font-mono text-fg/80 hover:text-accent transition-colors self-start md:self-auto shrink-0">
+                <a id="cert-credly-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-bg border border-fg/15 hover:border-accent/50 type-label font-mono text-fg/80 hover:text-accent transition-colors self-start lg:self-auto shrink-0">
                     <i class="fas fa-award text-accent"></i>
                     <span>Verify on Credly</span>
                     <i class="fas fa-external-link-alt"></i>
@@ -268,12 +256,12 @@
             </div>
 
             <!-- Interactive Category Filter Tabs -->
-            <div id="cert-filters" class="flex flex-wrap gap-2 mb-10">
+            <div id="cert-filters" class="flex flex-wrap gap-4 mb-12">
                 <!-- Dynamically populated by script.js -->
             </div>
 
             <!-- Certificates Grid -->
-            <div id="cert-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="cert-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Dynamically populated by script.js -->
             </div>
         </div>
@@ -281,30 +269,30 @@
 
     <!-- Privacy-First Contact Section -->
     <section id="contact" class="py-24 px-6 section-divider relative z-10">
-        <div class="max-w-4xl mx-auto text-center surface-card p-10 md:p-16 rounded-3xl">
-            <div class="font-mono text-s-1 uppercase tracking-widest text-accent font-medium mb-4">
+        <div class="max-w-7xl mx-auto text-center surface-card p-8 md:p-16 rounded-3xl space-y-6">
+            <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
                 05 / What's Next
             </div>
-            <h2 class="text-s3 md:text-s4 font-bold text-fg tracking-tight mb-5">Let's Build Something Together</h2>
-            <p class="text-fg/70 max-w-xl mx-auto mb-10 text-s0">
-                I am actively seeking tech internships, data analytics projects, and collaborative software development opportunities. Feel free to reach out via email or LinkedIn.
+            <h2 class="type-headline font-bold text-fg">Connect</h2>
+            <p class="text-fg/70 max-w-4xl mx-auto type-body">
+                I am actively seeking tech internships, data analytics projects, and collaborative software development opportunities.
             </p>
 
-            <div class="flex flex-wrap justify-center gap-4">
-                <a id="contact-email" href="#" class="bg-accent hover:bg-accent/90 text-bg font-semibold text-s0 px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
-                    <i class="fas fa-envelope"></i>
+            <div class="flex flex-wrap justify-center gap-4 pt-6">
+                <a id="contact-email" href="#" class="bg-accent hover:bg-accent/90 text-bg font-semibold type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2 break-all">
+                    <i class="fas fa-envelope shrink-0"></i>
                     <span id="contact-email-text">Send an Email</span>
                 </a>
-                <a id="contact-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium text-s0 px-7 py-4 rounded-xl transition-colors flex items-center gap-2">
-                    <i class="fab fa-linkedin text-accent text-s1"></i>
+                <a id="contact-linkedin" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
+                    <i class="fab fa-linkedin text-accent"></i>
                     <span>LinkedIn</span>
                 </a>
-                <a id="contact-github" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium text-s0 px-7 py-4 rounded-xl transition-colors flex items-center gap-2">
-                    <i class="fab fa-github text-accent text-s1"></i>
+                <a id="contact-github" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
+                    <i class="fab fa-github text-accent"></i>
                     <span>GitHub</span>
                 </a>
-                <a id="contact-credly" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium text-s0 px-7 py-4 rounded-xl transition-colors flex items-center gap-2">
-                    <i class="fas fa-award text-accent text-s1"></i>
+                <a id="contact-credly" href="#" target="_blank" rel="noopener noreferrer" class="surface-card hover:border-accent/50 text-fg hover:text-accent font-medium type-label px-8 py-4 rounded-xl transition-colors flex items-center gap-2">
+                    <i class="fas fa-award text-accent"></i>
                     <span>Credly</span>
                 </a>
             </div>
@@ -312,28 +300,28 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-8 px-6 section-divider text-center text-s-1 text-fg/45 font-mono relative z-10">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Vyshnav M</span>. All rights reserved.</p>
-            <p class="text-fg/35">Obsidian &amp; Champagne &middot; Modular Portfolio</p>
+    <footer class="py-12 px-6 section-divider text-center type-label text-fg/45 font-mono relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+            <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Vyshnav M</span></p>
+            <p class="text-fg/35">Obsidian &amp; Champagne</p>
         </div>
     </footer>
 
     <!-- Certificate Viewer Modal -->
     <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-bg/90 backdrop-blur-md">
-        <div class="bg-bg w-full max-w-4xl rounded-2xl border border-fg/15 overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+        <div class="bg-bg w-full max-w-6xl rounded-2xl border border-fg/15 overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <!-- Modal Header -->
-            <div class="px-6 py-4 bg-fg/[0.03] border-b border-fg/10 flex items-center justify-between gap-4">
-                <div>
-                    <span id="modal-category" class="text-s-1 font-mono text-accent uppercase tracking-wider">Category</span>
-                    <h3 id="modal-title" class="text-s0 sm:text-s1 font-semibold text-fg line-clamp-1">Certificate Title</h3>
+            <div class="px-6 py-4 bg-fg/[0.03] border-b border-fg/10 flex flex-wrap items-center justify-between gap-4">
+                <div class="min-w-0">
+                    <span id="modal-category" class="type-label font-mono text-accent uppercase tracking-wider block">Category</span>
+                    <h3 id="modal-title" class="type-body font-semibold text-fg truncate">Certificate Title</h3>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <a id="modal-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-accent/10 text-accent border border-accent/40 hover:bg-accent hover:text-bg text-s-1 font-mono font-medium transition-colors flex items-center gap-2">
-                        <span>Open in New Tab</span>
+                    <a id="modal-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-accent/10 text-accent border border-accent/40 hover:bg-accent hover:text-bg type-label font-mono font-medium transition-colors flex items-center gap-2">
+                        <span>Open</span>
                         <i class="fas fa-external-link-alt"></i>
                     </a>
-                    <button id="modal-close-btn" class="w-10 h-10 rounded-lg bg-fg/5 border border-fg/10 hover:border-accent/50 text-fg/70 hover:text-accent transition-colors flex items-center justify-center text-s1 cursor-pointer" aria-label="Close Modal">
+                    <button id="modal-close-btn" class="w-12 h-12 rounded-lg bg-fg/5 border border-fg/10 hover:border-accent/50 text-fg/70 hover:text-accent transition-colors flex items-center justify-center type-label cursor-pointer" aria-label="Close Modal">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
