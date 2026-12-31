@@ -43,15 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return `
             <div class="surface-card hover-card p-6 rounded-2xl flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center gap-3 mb-5 pb-3 border-b border-fg/10">
+                    <div class="flex items-center gap-2 mb-5 pb-3 border-b border-fg/10">
                         <div class="w-9 h-9 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-s-1">
                             <i class="${cat.icon}"></i>
                         </div>
                         <h3 class="font-semibold text-fg text-s0">${cat.title}</h3>
                     </div>
-                    <ul class="space-y-3">
+                    <ul class="space-y-2">
                         ${items.map(skill => `
-                            <li class="flex items-center gap-3 text-s-1 text-fg/80 bg-bg/60 px-3.5 py-2.5 rounded-xl border border-fg/10">
+                            <li class="flex items-center gap-2 text-s-1 text-fg/80 bg-bg/60 px-3.5 py-2.5 rounded-xl border border-fg/10">
                                 <i class="${skill.icon} text-accent w-5 text-center"></i>
                                 <span class="font-medium">${skill.name}</span>
                             </li>
@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <p class="text-s-1 text-fg/45 font-mono mt-2">${cert.details}</p>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-fg/10 flex items-center justify-between gap-3">
+                <div class="mt-5 pt-4 border-t border-fg/10 flex items-center justify-between gap-2">
                     <button data-cert-index="${index}" class="view-cert-btn inline-flex items-center gap-2 text-s-1 font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
                         <i class="fas fa-eye"></i>
                         <span>View Certificate</span>
