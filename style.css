@@ -1,12 +1,12 @@
 /* =========================================================
-   VYSHNAV M — MINIMAL PREMIUM DESIGN SYSTEM
+   VYSHNAV M — EXECUTIVE EDITORIAL DESIGN SYSTEM
    Locked Tokens:
      - 3 Colors (60-30-10):
          60% Dominant:  #0B0C0E (bg — night / matte charcoal)
          30% Secondary: #EAE6DF (fg — day / warm alabaster)
          10% Accent:    #C4A47C (accent — muted brass)
      - 2 Fonts:  Plus Jakarta Sans (sans), JetBrains Mono (mono)
-     - 3 Text Sizes: 124px headline, 30px body, 26px label
+     - Fluid Editorial Scale (clamp, crisp visual hierarchy)
      - 8px Grid Gaps: 8, 16, 24, 32, 48
    ========================================================= */
 
@@ -19,20 +19,22 @@
     /* Dynamic Night → Day tokens updated by GSAP ScrollTrigger */
     --sky-bg: #0B0C0E;
     --sky-ink: #EAE6DF;
-    --sky-border: rgba(234, 230, 223, 0.14);
-    --sky-surface: rgba(234, 230, 223, 0.045);
+    --sky-border: rgba(234, 230, 223, 0.12);
 
     /* Derived Alpha Surfaces & Borders (strictly from the 3 colors) */
-    --surface-dark: rgba(234, 230, 223, 0.045);
-    --surface-dark-hover: rgba(234, 230, 223, 0.08);
-    --border-dark: rgba(234, 230, 223, 0.14);
-    --border-light: rgba(11, 12, 14, 0.16);
-    --border-accent: rgba(196, 164, 124, 0.70);
+    --surface-dark: rgba(234, 230, 223, 0.04);
+    --surface-dark-hover: rgba(234, 230, 223, 0.075);
+    --border-dark: rgba(234, 230, 223, 0.12);
+    --border-light: rgba(11, 12, 14, 0.14);
+    --border-accent: rgba(196, 164, 124, 0.65);
 
-    /* 3 Locked Text Sizes (exact on desktop) */
-    --text-headline: 124px;
-    --text-body: 30px;
-    --text-label: 26px;
+    /* Visually Pleasing Fluid Editorial Type Scale */
+    --text-display: clamp(2.75rem, 6vw, 5.25rem);      /* 44px → 84px */
+    --text-section: clamp(2rem, 3.6vw, 3.25rem);       /* 32px → 52px */
+    --text-title: clamp(1.1875rem, 1.5vw, 1.4375rem);  /* 19px → 23px */
+    --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);    /* 17px → 20px */
+    --text-body: 1rem;                                 /* 16px */
+    --text-label: 0.8125rem;                           /* 13px */
 
     /* 8px Spacing Grid (5 Locked Gaps) */
     --gap-1: 8px;          /* gap-2  */
@@ -46,6 +48,7 @@
 html {
     background-color: var(--bg);
     color: var(--fg);
+    font-size: 16px;
 }
 
 body {
@@ -53,33 +56,43 @@ body {
     color: var(--sky-ink);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: var(--text-body);
-    line-height: 1.4;
+    line-height: 1.6;
 }
 
-/* Exact 3 Text Size Utilities */
-.type-headline {
-    font-size: var(--text-headline);
-    line-height: 1.0;
-    letter-spacing: -0.03em;
+/* Fluid Editorial Typography Utilities */
+.type-display {
+    font-size: var(--text-display);
+    line-height: 1.03;
+    letter-spacing: -0.035em;
+}
+
+.type-section {
+    font-size: var(--text-section);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+.type-title {
+    font-size: var(--text-title);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+}
+
+.type-lead {
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
 }
 
 .type-body {
     font-size: var(--text-body);
-    line-height: 1.4;
+    line-height: 1.65;
 }
 
 .type-label {
     font-size: var(--text-label);
-    line-height: 1.25;
-}
-
-/* Prevent horizontal overflow on small screens while keeping exact desktop values */
-@media (max-width: 1023px) {
-    :root {
-        --text-headline: clamp(3rem, 11vw, 96px);
-        --text-body: clamp(1.125rem, 2.8vw, 26px);
-        --text-label: clamp(0.95rem, 2.2vw, 22px);
-    }
+    line-height: 1.35;
+    letter-spacing: 0.02em;
 }
 
 /* Custom Scrollbar (strictly 3 colors) */
@@ -106,6 +119,7 @@ body {
     z-index: 1;
     pointer-events: none;
     display: block;
+    will-change: transform;
 }
 
 /* Subtle Legibility Scrim Behind Hero Typography */
@@ -115,12 +129,12 @@ body {
     pointer-events: none;
     z-index: 1;
     background: radial-gradient(
-        circle at 50% 48%,
-        rgba(11, 12, 14, 0.56) 0%,
-        rgba(11, 12, 14, 0.22) 48%,
-        rgba(11, 12, 14, 0) 76%
+        ellipse 62% 58% at 50% 48%,
+        rgba(11, 12, 14, 0.62) 0%,
+        rgba(11, 12, 14, 0.24) 55%,
+        rgba(11, 12, 14, 0) 82%
     );
-    transition: opacity 0.2s linear;
+    transition: opacity 0.25s linear;
 }
 
 /* Header adapts smoothly from Night (#0B0C0E) to Day (#EAE6DF) */
@@ -130,19 +144,20 @@ body {
     color: var(--sky-ink);
 }
 
-/* 2px Brass Scroll Progress Bar */
+/* 2px Brass Scroll Progress Bar (GPU compositor scaleX) */
 #scroll-progress {
     position: absolute;
     left: 0;
     bottom: -1px;
     height: 2px;
-    width: 0%;
+    width: 100%;
     background-color: var(--accent);
     transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
     pointer-events: none;
 }
 
-/* Dynamic Hero & Section Adaptive Text */
 .sky-text {
     color: var(--sky-ink);
 }
@@ -161,7 +176,7 @@ body {
 
 /* Light Architectural Surface (30% inverted sections) */
 .surface-card-light {
-    background: rgba(11, 12, 14, 0.045);
+    background: rgba(11, 12, 14, 0.04);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-light);
@@ -179,7 +194,7 @@ body {
     transform: translateY(-4px);
     border-color: var(--accent);
     background: var(--surface-dark-hover);
-    box-shadow: 0 20px 40px -20px rgba(11, 12, 14, 0.9);
+    box-shadow: 0 20px 40px -20px rgba(11, 12, 14, 0.85);
 }
 
 .hover-card-light {
@@ -193,7 +208,7 @@ body {
     transform: translateY(-4px);
     border-color: var(--accent);
     background: rgba(196, 164, 124, 0.14);
-    box-shadow: 0 20px 40px -24px rgba(11, 12, 14, 0.28);
+    box-shadow: 0 20px 40px -24px rgba(11, 12, 14, 0.25);
 }
 
 /* Subtle Section Hairlines */
@@ -213,10 +228,10 @@ body {
 
 /* Glass Status Pill in Hero */
 .hero-glass-pill {
-    background: rgba(234, 230, 223, 0.08);
+    background: rgba(234, 230, 223, 0.07);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(234, 230, 223, 0.18);
+    border: 1px solid rgba(234, 230, 223, 0.16);
 }
 
 /* Certificate Filter Tab Buttons */
@@ -232,22 +247,6 @@ body {
     color: var(--bg);
     font-weight: 600;
     border-color: var(--accent);
-}
-
-/* Certificate Card Filtering Animation */
-@keyframes certFadeIn {
-    0% {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.cert-card-animate {
-    animation: certFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Subtle Live Dot Pulse (accent color only) */
@@ -285,7 +284,6 @@ body.is-day .hero-scrim {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Subtle diagonal sheen sweep on hover */
 .btn-fx::after {
     content: "";
     position: absolute;
@@ -308,7 +306,6 @@ body.is-day .hero-scrim {
     z-index: 1;
 }
 
-/* Hover: subtle lift + sheen sweep */
 .btn-fx:hover {
     transform: translateY(-2px);
     box-shadow: 0 12px 28px -12px rgba(196, 164, 124, 0.45);
@@ -318,20 +315,17 @@ body.is-day .hero-scrim {
     transform: translateX(120%);
 }
 
-/* Press: tactile detent */
 .btn-fx:active {
     transform: translateY(1px) scale(0.965);
     transition-duration: 0.08s;
     box-shadow: 0 4px 10px -6px rgba(11, 12, 14, 0.6);
 }
 
-/* Accessible keyboard focus ring */
 .btn-fx:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
-/* Directional icon nudges on hover */
 .btn-fx .fa-arrow-right {
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -348,7 +342,6 @@ body.is-day .hero-scrim {
     transform: translate(2px, -2px);
 }
 
-/* Close button crisp 90deg rotate on hover */
 #modal-close-btn i {
     transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -356,7 +349,7 @@ body.is-day .hero-scrim {
     transform: rotate(90deg);
 }
 
-/* Click Ripple (accent/alabaster alpha only) */
+/* Click Ripple */
 .btn-ripple {
     position: absolute;
     border-radius: 9999px;
@@ -374,7 +367,7 @@ body.is-day .hero-scrim {
     }
 }
 
-/* Succeed state: brass confirmation flash & subtle pop */
+/* Succeed State */
 @keyframes successPop {
     0% { transform: scale(0.95); }
     50% { transform: scale(1.04); }
@@ -402,6 +395,22 @@ body.is-day .hero-scrim {
 
 #cert-modal.flex > div {
     animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Certificate Card Filter Entrance */
+@keyframes certFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cert-card-animate {
+    animation: certFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
