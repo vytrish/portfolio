@@ -2,8 +2,8 @@
    VYSHNAV M — MINIMAL PREMIUM DESIGN SYSTEM
    Locked Tokens:
      - 3 Colors (60-30-10):
-         60% Dominant:  #0B0C0E (bg — matte charcoal)
-         30% Secondary: #EAE6DF (fg — warm alabaster)
+         60% Dominant:  #0B0C0E (bg — night / matte charcoal)
+         30% Secondary: #EAE6DF (fg — day / warm alabaster)
          10% Accent:    #C4A47C (accent — muted brass)
      - 2 Fonts:  Plus Jakarta Sans (sans), JetBrains Mono (mono)
      - 3 Text Sizes: 124px headline, 30px body, 26px label
@@ -15,6 +15,12 @@
     --bg: #0B0C0E;
     --fg: #EAE6DF;
     --accent: #C4A47C;
+
+    /* Dynamic Night → Day tokens updated by GSAP ScrollTrigger */
+    --sky-bg: #0B0C0E;
+    --sky-ink: #EAE6DF;
+    --sky-border: rgba(234, 230, 223, 0.14);
+    --sky-surface: rgba(234, 230, 223, 0.045);
 
     /* Derived Alpha Surfaces & Borders (strictly from the 3 colors) */
     --surface-dark: rgba(234, 230, 223, 0.045);
@@ -43,8 +49,8 @@ html {
 }
 
 body {
-    background-color: var(--bg);
-    color: var(--fg);
+    background-color: var(--sky-bg);
+    color: var(--sky-ink);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: var(--text-body);
     line-height: 1.4;
@@ -91,17 +97,73 @@ body {
     background: var(--accent);
 }
 
+/* Fixed Scroll-Driven Three.js Canvas Layer */
+#hero-3d-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    display: block;
+}
+
+/* Subtle Legibility Scrim Behind Hero Typography */
+.hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle at 50% 48%,
+        rgba(11, 12, 14, 0.56) 0%,
+        rgba(11, 12, 14, 0.22) 48%,
+        rgba(11, 12, 14, 0) 76%
+    );
+    transition: opacity 0.2s linear;
+}
+
+/* Header adapts smoothly from Night (#0B0C0E) to Day (#EAE6DF) */
+#site-header {
+    background-color: var(--sky-bg);
+    border-bottom: 1px solid var(--sky-border);
+    color: var(--sky-ink);
+}
+
+/* 2px Brass Scroll Progress Bar */
+#scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 0%;
+    background-color: var(--accent);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* Dynamic Hero & Section Adaptive Text */
+.sky-text {
+    color: var(--sky-ink);
+}
+
+.sky-border {
+    border-color: var(--sky-border);
+}
+
 /* Dark Architectural Surface (60% sections) */
 .surface-card {
     background: var(--surface-dark);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--border-dark);
 }
 
 /* Light Architectural Surface (30% inverted sections) */
 .surface-card-light {
-    background: rgba(11, 12, 14, 0.04);
+    background: rgba(11, 12, 14, 0.045);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-light);
 }
 
@@ -149,6 +211,14 @@ body {
     color: var(--bg);
 }
 
+/* Glass Status Pill in Hero */
+.hero-glass-pill {
+    background: rgba(234, 230, 223, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(234, 230, 223, 0.18);
+}
+
 /* Certificate Filter Tab Buttons */
 .filter-btn {
     transition: background-color 0.22s ease,
@@ -188,4 +258,9 @@ body {
 
 .pulse-accent {
     animation: softPulse 2.4s ease-in-out infinite;
+}
+
+/* Day-mode helper for hero scrim */
+body.is-day .hero-scrim {
+    opacity: 0;
 }

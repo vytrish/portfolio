@@ -39,53 +39,60 @@
 </head>
 <body class="bg-bg text-fg font-sans antialiased selection:bg-accent selection:text-bg relative overflow-x-hidden">
 
-    <!-- Navigation Bar (60% Dominant) -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-bg/90 backdrop-blur-xl border-b border-fg/15 transition-colors duration-300">
+    <!-- Three.js Full-Viewport Interactive 3D Glass Hero & Sky Canvas -->
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation Bar (smoothly shifts from Night to Day on scroll) -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-40 backdrop-blur-xl transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
             <a href="#" class="font-mono font-semibold type-label tracking-wider flex items-center gap-2 group shrink-0">
-                <span class="w-10 h-10 rounded-lg border border-accent/50 bg-accent/10 flex items-center justify-center text-accent font-semibold group-hover:bg-accent group-hover:text-bg transition-colors">V</span>
-                <span class="text-fg group-hover:text-accent transition-colors">VYSHNAV<span class="text-accent">.M</span></span>
+                <span class="w-10 h-10 rounded-lg border border-accent/60 bg-accent/15 flex items-center justify-center text-accent font-semibold group-hover:bg-accent group-hover:text-bg transition-colors">V</span>
+                <span class="sky-text group-hover:text-accent transition-colors">VYSHNAV<span class="text-accent">.M</span></span>
             </a>
 
             <!-- Desktop Menu -->
-            <nav class="hidden lg:flex items-center gap-8 type-label font-mono text-fg/70">
-                <a href="#about" class="hover:text-accent transition-colors">About</a>
-                <a href="#skills" class="hover:text-accent transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-accent transition-colors">Projects</a>
-                <a href="#certifications" class="hover:text-accent transition-colors">Certs</a>
-                <a href="#contact" class="px-6 py-2 rounded-lg bg-accent/10 text-accent border border-accent/40 hover:bg-accent hover:text-bg font-medium transition-colors">Contact</a>
+            <nav class="hidden lg:flex items-center gap-8 type-label font-mono sky-text">
+                <a href="#about" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">About</a>
+                <a href="#skills" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Skills</a>
+                <a href="#projects" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Projects</a>
+                <a href="#certifications" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Certs</a>
+                <a href="#contact" class="px-6 py-2 rounded-lg accent-tag hover:opacity-90 font-semibold transition-opacity">Contact</a>
             </nav>
 
             <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" class="lg:hidden text-fg/80 hover:text-accent type-label focus:outline-none transition-colors" aria-label="Toggle Menu">
+            <button id="mobile-menu-btn" class="lg:hidden sky-text hover:text-accent type-label focus:outline-none transition-colors" aria-label="Toggle Menu">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-bg border-b border-fg/10 px-6 py-6 space-y-4 type-label font-mono text-fg/75">
+        <div id="mobile-menu" class="hidden lg:hidden px-6 py-6 space-y-4 type-label font-mono sky-text border-t sky-border">
             <a href="#about" class="block hover:text-accent transition-colors mobile-link">About</a>
             <a href="#skills" class="block hover:text-accent transition-colors mobile-link">Skills</a>
             <a href="#projects" class="block hover:text-accent transition-colors mobile-link">Projects</a>
             <a href="#certifications" class="block hover:text-accent transition-colors mobile-link">Certifications</a>
             <a href="#contact" class="block text-accent font-semibold mobile-link">Contact Me</a>
         </div>
+
+        <!-- Scroll Progress Line (Night → Day) -->
+        <div id="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center pt-32 pb-20 px-6 relative z-10">
-        <div class="max-w-7xl mx-auto text-center">
+    <!-- Hero Section (Night start, floating 3D glass certificate cards follow cursor) -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-32 pb-20 px-6 relative z-10 overflow-hidden">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto text-center relative z-10">
             <!-- Dynamic College & Batch Status Pill -->
-            <div class="inline-flex items-center gap-2 py-2 px-6 rounded-full bg-fg/[0.03] border border-fg/15 type-label font-mono text-accent mb-12 max-w-full">
+            <div class="inline-flex items-center gap-2 py-2 px-6 rounded-full hero-glass-pill type-label font-mono text-accent mb-12 max-w-full">
                 <span class="w-2 h-2 rounded-full bg-accent pulse-accent shrink-0"></span>
                 <span id="hero-status-pill" class="break-words">Loading status...</span>
             </div>
 
-            <h1 class="type-headline font-bold mb-8 text-fg">
+            <h1 class="type-headline font-bold mb-8 sky-text">
                 Hi, I'm <span id="hero-name" class="text-accent">Vyshnav M</span>
             </h1>
 
-            <p id="hero-headline" class="type-body text-fg/70 max-w-5xl mx-auto mb-12 font-normal">
+            <p id="hero-headline" class="type-body sky-text opacity-80 max-w-5xl mx-auto mb-12 font-normal">
                 Loading headline...
             </p>
 
@@ -195,8 +202,8 @@
         </div>
     </section>
 
-    <!-- Categorized Technical Skills Section (60% Dominant Band) -->
-    <section id="skills" class="py-24 px-6 bg-bg text-fg section-divider relative z-10">
+    <!-- Categorized Technical Skills Section (Twilight transition) -->
+    <section id="skills" class="py-24 px-6 bg-bg/85 backdrop-blur-sm text-fg section-divider relative z-10">
         <div class="max-w-7xl mx-auto">
             <div class="mb-12 space-y-6">
                 <div class="font-mono type-label uppercase tracking-widest text-accent font-medium">
@@ -234,8 +241,8 @@
         </div>
     </section>
 
-    <!-- Categorized Certifications Section (60% Dominant Band) -->
-    <section id="certifications" class="py-24 px-6 bg-bg text-fg section-divider relative z-10">
+    <!-- Categorized Certifications Section (Day transitions smoothly from Contact/below) -->
+    <section id="certifications" class="py-24 px-6 bg-bg/90 backdrop-blur-sm text-fg section-divider relative z-10">
         <div class="max-w-7xl mx-auto">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
                 <div class="space-y-6">
@@ -264,9 +271,9 @@
         </div>
     </section>
 
-    <!-- Privacy-First Contact Section (60% Dominant Outer, 10% Accent CTA, 30% Secondary Card) -->
-    <section id="contact" class="py-24 px-6 bg-bg section-divider relative z-10">
-        <div class="max-w-7xl mx-auto text-center bg-fg text-bg p-8 md:p-16 rounded-3xl space-y-6">
+    <!-- Privacy-First Contact Section (Day Arrival) -->
+    <section id="contact" class="py-24 px-6 bg-fg text-bg section-divider-light relative z-10">
+        <div class="max-w-7xl mx-auto text-center surface-card-light p-8 md:p-16 rounded-3xl space-y-6">
             <div class="inline-flex items-center px-4 py-2 rounded-lg accent-tag font-mono type-label uppercase tracking-widest font-semibold">
                 05 / What's Next
             </div>
@@ -296,11 +303,11 @@
         </div>
     </section>
 
-    <!-- Footer (60% Dominant) -->
-    <footer class="py-12 px-6 bg-bg section-divider text-center type-label text-fg/55 font-mono relative z-10">
+    <!-- Footer (Day Finish) -->
+    <footer class="py-12 px-6 bg-fg section-divider-light text-center type-label text-bg/65 font-mono relative z-10">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
             <p>&copy; <span id="footer-year">2026</span> <span id="footer-name">Vyshnav M</span></p>
-            <p class="text-fg/40">60 &middot; 30 &middot; 10</p>
+            <p class="text-bg/45">Night &rarr; Day &middot; 60 &middot; 30 &middot; 10</p>
         </div>
     </footer>
 
@@ -330,8 +337,14 @@
         </div>
     </div>
 
-    <!-- Modular Data & Logic Scripts -->
+    <!-- Three.js & GSAP ScrollTrigger -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Modular Data, Rendering & 3D Experience Scripts -->
     <script src="data.js"></script>
     <script src="script.js"></script>
+    <script src="experience.js"></script>
 </body>
 </html>
