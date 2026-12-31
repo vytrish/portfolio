@@ -1,7 +1,10 @@
 /* =========================================================
    VYSHNAV M — MINIMAL PREMIUM DESIGN SYSTEM
    Locked Tokens:
-     - 3 Colors: #0B0C0E (bg), #EAE6DF (fg), #C4A47C (accent)
+     - 3 Colors (60-30-10):
+         60% Dominant:  #0B0C0E (bg — matte charcoal)
+         30% Secondary: #EAE6DF (fg — warm alabaster)
+         10% Accent:    #C4A47C (accent — muted brass)
      - 2 Fonts:  Plus Jakarta Sans (sans), JetBrains Mono (mono)
      - 3 Text Sizes: 124px headline, 30px body, 26px label
      - 8px Grid Gaps: 8, 16, 24, 32, 48
@@ -14,13 +17,11 @@
     --accent: #C4A47C;
 
     /* Derived Alpha Surfaces & Borders (strictly from the 3 colors) */
-    --surface: rgba(234, 230, 223, 0.03);
-    --surface-hover: rgba(234, 230, 223, 0.055);
-    --border: rgba(234, 230, 223, 0.10);
-    --border-strong: rgba(234, 230, 223, 0.18);
-    --border-accent: rgba(196, 164, 124, 0.45);
-    --fg-muted: rgba(234, 230, 223, 0.68);
-    --fg-subtle: rgba(234, 230, 223, 0.46);
+    --surface-dark: rgba(234, 230, 223, 0.045);
+    --surface-dark-hover: rgba(234, 230, 223, 0.08);
+    --border-dark: rgba(234, 230, 223, 0.14);
+    --border-light: rgba(11, 12, 14, 0.16);
+    --border-accent: rgba(196, 164, 124, 0.70);
 
     /* 3 Locked Text Sizes (exact on desktop) */
     --text-headline: 124px;
@@ -83,30 +84,25 @@ body {
     background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(234, 230, 223, 0.16);
+    background: rgba(234, 230, 223, 0.2);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
 }
 
-/* Whisper-subtle Editorial Ambient Lighting (accent color only) */
-.ambient-light {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-        radial-gradient(60% 45% at 50% -10%, rgba(196, 164, 124, 0.08), transparent 70%),
-        radial-gradient(40% 35% at 90% 95%, rgba(196, 164, 124, 0.04), transparent 70%);
-}
-
-/* Subtle Architectural Surface */
+/* Dark Architectural Surface (60% sections) */
 .surface-card {
-    background: var(--surface);
+    background: var(--surface-dark);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-dark);
+}
+
+/* Light Architectural Surface (30% inverted sections) */
+.surface-card-light {
+    background: rgba(11, 12, 14, 0.04);
+    border: 1px solid var(--border-light);
 }
 
 /* Smooth Card Lift Micro-Interaction */
@@ -119,14 +115,38 @@ body {
 
 .hover-card:hover {
     transform: translateY(-4px);
-    border-color: var(--border-accent);
-    background: var(--surface-hover);
+    border-color: var(--accent);
+    background: var(--surface-dark-hover);
     box-shadow: 0 20px 40px -20px rgba(11, 12, 14, 0.9);
 }
 
-/* Subtle Section Hairline */
+.hover-card-light {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.hover-card-light:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: rgba(196, 164, 124, 0.14);
+    box-shadow: 0 20px 40px -24px rgba(11, 12, 14, 0.28);
+}
+
+/* Subtle Section Hairlines */
 .section-divider {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-dark);
+}
+
+.section-divider-light {
+    border-top: 1px solid var(--border-light);
+}
+
+/* 10% Accent Pill Label (guaranteed contrast on both dark & light) */
+.accent-tag {
+    background-color: var(--accent);
+    color: var(--bg);
 }
 
 /* Certificate Filter Tab Buttons */

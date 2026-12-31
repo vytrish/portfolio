@@ -63,35 +63,35 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }).join("");
 
-    // 4. POPULATE FEATURED PROJECTS
+    // 4. POPULATE FEATURED PROJECTS (inside 30% #EAE6DF inverted band)
     document.getElementById("projects-github-more").href = profile.github;
     const projectsGrid = document.getElementById("projects-grid");
     projectsGrid.innerHTML = projects.map(project => `
-        <div class="surface-card hover-card p-8 rounded-2xl flex flex-col justify-between gap-6">
+        <div class="surface-card-light hover-card-light p-8 rounded-2xl flex flex-col justify-between gap-6">
             <div>
                 <div class="flex items-center justify-between gap-4 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent type-label shrink-0">
+                    <div class="w-12 h-12 rounded-xl accent-tag flex items-center justify-center text-bg type-label shrink-0">
                         <i class="fas fa-folder-open"></i>
                     </div>
                     <div class="flex items-center gap-4">
                         ${project.githubUrl ? `
-                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" class="text-fg/55 hover:text-accent transition-colors type-label">
+                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" class="text-bg/70 hover:text-bg transition-colors type-label">
                                 <i class="fab fa-github"></i>
                             </a>
                         ` : ""}
                         ${project.liveUrl && project.liveUrl !== "#" ? `
-                            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="Live Preview" class="text-fg/55 hover:text-accent transition-colors type-label">
+                            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" title="Live Preview" class="text-bg/70 hover:text-bg transition-colors type-label">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
                         ` : ""}
                     </div>
                 </div>
-                <h3 class="type-body font-semibold text-fg mb-4">${project.title}</h3>
-                <p class="text-fg/65 type-body">${project.description}</p>
+                <h3 class="type-body font-bold text-bg mb-4">${project.title}</h3>
+                <p class="text-bg/80 type-body">${project.description}</p>
             </div>
-            <div class="flex flex-wrap gap-4 pt-6 border-t border-fg/10">
+            <div class="flex flex-wrap gap-4 pt-6 border-t border-bg/15">
                 ${project.tech.map(t => `
-                    <span class="px-4 py-2 rounded-lg bg-bg/70 text-accent font-mono type-label border border-fg/10">
+                    <span class="px-4 py-2 rounded-lg bg-bg text-fg font-mono type-label">
                         ${t}
                     </span>
                 `).join("")}
