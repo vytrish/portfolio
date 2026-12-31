@@ -264,3 +264,154 @@ body {
 body.is-day .hero-scrim {
     opacity: 0;
 }
+
+/* =========================================================
+   BUTTON MICRO-INTERACTIONS (Hover, Press, Ripple, Success)
+   Strictly uses #0B0C0E, #EAE6DF, #C4A47C
+   ========================================================= */
+
+.btn-fx {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    transform: translateZ(0);
+    transition:
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.24s ease,
+        color 0.24s ease,
+        border-color 0.24s ease,
+        box-shadow 0.24s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle diagonal sheen sweep on hover */
+.btn-fx::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(234, 230, 223, 0.16) 45%,
+        rgba(196, 164, 124, 0.22) 55%,
+        transparent 100%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.btn-fx > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover: subtle lift + sheen sweep */
+.btn-fx:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(196, 164, 124, 0.45);
+}
+
+.btn-fx:hover::after {
+    transform: translateX(120%);
+}
+
+/* Press: tactile detent */
+.btn-fx:active {
+    transform: translateY(1px) scale(0.965);
+    transition-duration: 0.08s;
+    box-shadow: 0 4px 10px -6px rgba(11, 12, 14, 0.6);
+}
+
+/* Accessible keyboard focus ring */
+.btn-fx:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Directional icon nudges on hover */
+.btn-fx .fa-arrow-right {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-fx:hover .fa-arrow-right {
+    transform: translateX(4px);
+}
+
+.btn-fx .fa-external-link-alt,
+.btn-fx .fa-arrow-up-right-from-square {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-fx:hover .fa-external-link-alt,
+.btn-fx:hover .fa-arrow-up-right-from-square {
+    transform: translate(2px, -2px);
+}
+
+/* Close button crisp 90deg rotate on hover */
+#modal-close-btn i {
+    transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#modal-close-btn:hover i {
+    transform: rotate(90deg);
+}
+
+/* Click Ripple (accent/alabaster alpha only) */
+.btn-ripple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: rgba(196, 164, 124, 0.45);
+    transform: scale(0);
+    animation: rippleExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 0;
+}
+
+@keyframes rippleExpand {
+    to {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+
+/* Succeed state: brass confirmation flash & subtle pop */
+@keyframes successPop {
+    0% { transform: scale(0.95); }
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+.btn-fx.is-success {
+    background-color: var(--accent) !important;
+    color: var(--bg) !important;
+    border-color: var(--accent) !important;
+    animation: successPop 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal smooth entrance */
+@keyframes modalIn {
+    0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#cert-modal.flex > div {
+    animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-fx,
+    .btn-fx::after,
+    .btn-fx i {
+        transition: none !important;
+        animation: none !important;
+    }
+    .btn-ripple {
+        display: none;
+    }
+}

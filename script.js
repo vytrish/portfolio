@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? "bg-bg/20 text-bg"
                 : "bg-fg/5 text-fg/60";
             return `
-                <button data-category="${category}" class="filter-btn ${isActive} px-4 py-2 rounded-xl border type-label font-mono flex items-center gap-2">
+                <button data-category="${category}" class="btn-fx filter-btn ${isActive} px-4 py-2 rounded-xl border type-label font-mono flex items-center gap-2">
                     <span>${category}</span>
                     <span class="px-2 py-1 rounded-md ${countStyle}">${count}</span>
                 </button>
@@ -206,12 +206,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <div class="pt-6 border-t border-fg/10 flex items-center justify-between gap-4">
-                    <button data-cert-index="${index}" class="view-cert-btn inline-flex items-center gap-2 type-label font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
+                    <button data-cert-index="${index}" class="btn-fx view-cert-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-fg/15 hover:border-accent type-label font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
                         <i class="fas fa-eye"></i>
                         <span>View Certificate</span>
                     </button>
 
-                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="type-label font-mono text-fg/50 hover:text-accent transition-colors">
+                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="btn-fx w-12 h-12 rounded-lg border border-fg/15 hover:border-accent flex items-center justify-center type-label font-mono text-fg/60 hover:text-accent transition-colors">
                         <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>
@@ -221,6 +221,17 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelectorAll(".view-cert-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 const idx = parseInt(btn.getAttribute("data-cert-index"), 10);
+                // Brief tactile succeed flash when opening certificate
+                btn.classList.add("is-success");
+                const icon = btn.querySelector("i");
+                const label = btn.querySelector("span");
+                if (icon) icon.className = "fas fa-check";
+                if (label) label.textContent = "Opened";
+                setTimeout(() => {
+                    btn.classList.remove("is-success");
+                    if (icon) icon.className = "fas fa-eye";
+                    if (label) label.textContent = "View Certificate";
+                }, 900);
                 openCertificateModal(filtered[idx]);
             });
         });
@@ -240,17 +251,68 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("footer-year").textContent = new Date().getFullYear();
     document.getElementById("footer-name").textContent = profile.name;
 
-    // 7. MOBILE MENU INTERACTION
+    // 7. MOBILE MENU INTERACTION (icon morph bars <-> times)
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
+    const mobileIcon = mobileMenuBtn.querySelector("i");
+
+    const setMobileMenuState = (open) => {
+        mobileMenu.classList.toggle("hidden", !open);
+        if (mobileIcon) mobileIcon.className = open ? "fas fa-times" : "fas fa-bars";
+    };
 
     mobileMenuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
+        const willOpen = mobileMenu.classList.contains("hidden");
+        setMobileMenuState(willOpen);
     });
 
     document.querySelectorAll(".mobile-link").forEach(link => {
-        link.addEventListener("click", () => {
-            mobileMenu.classList.add("hidden");
-        });
+        link.addEventListener("click", () => setMobileMenuState(false));
+    });
+
+    // 8. GLOBAL BUTTON MICRO-INTERACTIONS (Ripple + Copy Email Success State)
+    document.addEventListener("click", (e) => {
+        const target = e.target.closest(".btn-fx");
+        if (!target) return;
+
+        // Spawn tactile ripple from click position
+        const rect = target.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        target.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+
+        // External link quick succeed pulse
+        if (target.matches('a[target="_blank"]')) {
+            target.classList.add("is-success");
+            setTimeout(() => target.classList.remove("is-success"), 550);
+        }
+    });
+
+    // Email CTA: Copy email to clipboard with instant "Copied" success state
+    const contactEmailBtn = document.getElementById("contact-email");
+    const contactEmailText = document.getElementById("contact-email-text");
+    contactEmailBtn.addEventListener("click", async (e) => {
+        if (!navigator.clipboard) return; // Fall back to mailto:
+        e.preventDefault();
+        try {
+            await navigator.clipboard.writeText(profile.email);
+            const icon = contactEmailBtn.querySelector("i");
+            contactEmailBtn.classList.add("is-success");
+            if (icon) icon.className = "fas fa-check shrink-0";
+            contactEmailText.textContent = "Copied!";
+            setTimeout(() => {
+                contactEmailBtn.classList.remove("is-success");
+                if (icon) icon.className = "fas fa-envelope shrink-0";
+                contactEmailText.textContent = profile.email;
+            }, 2200);
+        } catch (err) {
+            window.location.href = `mailto:${profile.email}`;
+        }
     });
 });
