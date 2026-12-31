@@ -197,23 +197,23 @@ document.addEventListener("DOMContentLoaded", () => {
             <div style="${animateFilter ? `animation-delay: ${index * 24}ms` : ""}" class="${animateFilter ? "cert-card-animate" : "gsap-card"} surface-card hover-card p-6 rounded-2xl flex flex-col justify-between gap-4">
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2 pb-2">
-                        <span class="px-2.5 py-1 rounded-lg type-label font-mono font-medium border bg-accent/10 text-accent border-accent/30">
+                        <span class="px-2.5 py-1 rounded-lg type-label font-mono font-semibold accent-tag">
                             ${cert.category}
                         </span>
-                        <span class="type-label font-mono text-fg/45">${cert.date}</span>
+                        <span class="type-label font-mono text-fg/65">${cert.date}</span>
                     </div>
                     <h3 class="type-title font-semibold text-fg">${cert.title}</h3>
-                    <p class="type-label text-fg/65">Issued by <span class="text-fg/90 font-medium">${cert.issuer}</span></p>
-                    <p class="type-label text-fg/45 font-mono break-words pt-1">${cert.details}</p>
+                    <p class="type-label text-fg/75">Issued by <span class="text-fg font-medium">${cert.issuer}</span></p>
+                    <p class="type-label text-fg/60 font-mono break-words pt-1">${cert.details}</p>
                 </div>
 
-                <div class="pt-4 border-t border-fg/10 flex items-center justify-between gap-2">
-                    <button data-cert-index="${index}" class="btn-fx view-cert-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-fg/15 hover:border-accent type-label font-mono font-medium text-accent hover:text-fg transition-colors cursor-pointer">
+                <div class="pt-4 border-t border-fg/15 flex items-center justify-between gap-2">
+                    <button data-cert-index="${index}" class="btn-fx view-cert-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-accent/50 hover:bg-accent hover:text-bg type-label font-mono font-medium text-accent transition-colors cursor-pointer">
                         <i class="fas fa-eye"></i>
                         <span>View Certificate</span>
                     </button>
 
-                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="btn-fx w-10 h-10 rounded-lg border border-fg/15 hover:border-accent flex items-center justify-center type-label font-mono text-fg/60 hover:text-accent transition-colors">
+                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="btn-fx w-10 h-10 rounded-lg border border-fg/20 hover:border-accent flex items-center justify-center type-label font-mono text-fg/75 hover:text-accent transition-colors">
                         <i class="fas fa-external-link-alt"></i>
                     </a>
                 </div>

@@ -305,10 +305,11 @@
             orbMat.emissiveIntensity = 0.16 + t * 0.65;
             haloMat.opacity = 0.42 - t * 0.18;
 
-            // Softly recede glass cards as you leave hero
-            const cardFade = Math.max(0.24, 1 - t * 0.72);
-            cardGroup.position.y = t * 2.2;
-            cardGroup.position.z = -t * 3.5;
+            // Fade 3D glass cards cleanly out after leaving the hero so they never bleed behind text
+            const cardFade = Math.max(0, 1 - t * 4.5);
+            cardGroup.visible = cardFade > 0.01;
+            cardGroup.position.y = t * 4.0;
+            cardGroup.position.z = -t * 5.0;
             cardItems.forEach((item) => {
                 item.faceMat.opacity = 0.92 * cardFade;
                 item.edgeMat.opacity = 0.72 * cardFade;
