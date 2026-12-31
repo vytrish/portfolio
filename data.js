@@ -62,8 +62,23 @@ const portfolioData = {
         }
     ],
 
-    // --- CATEGORIZED CERTIFICATES (All 24 Standardized to .pdf) ---
-    certificates: [
+    // --- SELF-EARNED CERTIFICATES (Independent, outside university) ---
+    // Currently empty. To add one later, uncomment and edit the template below:
+    selfEarnedCertificates: [
+        /*
+        {
+            title: "Certificate Title",
+            category: "Platform / Issuer",
+            issuer: "Issuing Organization",
+            date: "Mon YYYY",
+            details: "Score, hours, or credential ID",
+            fileUrl: "certificates/self/example.pdf"
+        }
+        */
+    ],
+
+    // --- UNIVERSITY-REQUIRED CERTIFICATES (All 24 Standardized to .pdf) ---
+    universityCertificates: [
         // NPTEL
         {
             title: "Programming in Java (Elite + Silver)",

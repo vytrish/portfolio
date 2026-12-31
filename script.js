@@ -5,13 +5,16 @@
 // =========================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-    const { profile, skills, projects, certificates } = portfolioData;
+    const { profile, skills, projects } = portfolioData;
+    const selfEarnedCertificates = portfolioData.selfEarnedCertificates || [];
+    const universityCertificates = portfolioData.universityCertificates || portfolioData.certificates || [];
+    const totalCertCount = selfEarnedCertificates.length + universityCertificates.length;
 
     // 1. POPULATE HERO & PROFILE DETAILS
     document.getElementById("hero-name").textContent = profile.name;
     document.getElementById("hero-headline").textContent = profile.headline;
     document.getElementById("hero-status-pill").textContent = `${profile.degree} • ${profile.university} (${profile.batch})`;
-    document.getElementById("hero-cert-count").textContent = certificates.length;
+    document.getElementById("hero-cert-count").textContent = totalCertCount;
 
     document.getElementById("hero-github").href = profile.github;
     document.getElementById("hero-linkedin").href = profile.linkedin;
@@ -19,8 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Quick Stats Bar (target attribute used by GSAP counter in experience.js)
     document.getElementById("stat-degree").textContent = profile.degree;
     const statCerts = document.getElementById("stat-certs");
-    statCerts.textContent = `${certificates.length}`;
-    statCerts.setAttribute("data-count-target", certificates.length);
+    statCerts.textContent = `${totalCertCount}`;
+    statCerts.setAttribute("data-count-target", totalCertCount);
     document.getElementById("stat-batch").textContent = profile.batch;
 
     // 2. POPULATE ABOUT & EDUCATION CARD
@@ -101,8 +104,13 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
     `).join("");
 
-    // 5. POPULATE CATEGORIZED CERTIFICATES & DIRECT CERTIFICATE VIEWER MODAL
+    // 5. CERTIFICATE MODAL & DUAL-SECTION RENDERERS
+    //    (04 Self-Earned on dark bg | 05 University-Required on alabaster bg)
     document.getElementById("cert-credly-btn").href = profile.credly;
+
+    const selfCertCountPill = document.getElementById("self-cert-count-pill");
+    const selfCertFiltersContainer = document.getElementById("self-cert-filters");
+    const selfCertGrid = document.getElementById("self-cert-grid");
 
     const certFiltersContainer = document.getElementById("cert-filters");
     const certGrid = document.getElementById("cert-grid");
@@ -154,73 +162,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Dynamically calculate categories and counts from data.js
-    const categoryCounts = certificates.reduce((acc, cert) => {
-        acc[cert.category] = (acc[cert.category] || 0) + 1;
-        return acc;
-    }, {});
-
-    const allCategories = ["All", ...Object.keys(categoryCounts)];
-
-    const renderFilterButtons = (activeCategory) => {
-        certFiltersContainer.innerHTML = allCategories.map(category => {
-            const count = category === "All" ? certificates.length : categoryCounts[category];
-            const isActive = category === activeCategory
-                ? "active"
-                : "bg-bg/80 text-fg/75 border-fg/15 hover:border-accent/50 hover:text-accent";
-            const countStyle = category === activeCategory
-                ? "bg-bg/20 text-bg"
-                : "bg-fg/5 text-fg/60";
-            return `
-                <button data-category="${category}" class="btn-fx filter-btn ${isActive} px-4 py-2 rounded-xl border type-label font-mono flex items-center gap-2">
-                    <span>${category}</span>
-                    <span class="px-1.5 py-0.5 rounded-md ${countStyle}">${count}</span>
-                </button>
-            `;
-        }).join("");
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                const selected = btn.getAttribute("data-category");
-                renderFilterButtons(selected);
-                renderCertificates(selected, true);
-            });
-        });
-    };
-
-    const renderCertificates = (selectedCategory, animateFilter = false) => {
-        const filtered = selectedCategory === "All"
-            ? certificates
-            : certificates.filter(c => c.category === selectedCategory);
-
-        certGrid.innerHTML = filtered.map((cert, index) => `
-            <div style="${animateFilter ? `animation-delay: ${index * 24}ms` : ""}" class="${animateFilter ? "cert-card-animate" : "gsap-card"} surface-card hover-card p-6 rounded-2xl flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2 pb-2">
-                        <span class="px-2.5 py-1 rounded-lg type-label font-mono font-semibold accent-tag">
-                            ${cert.category}
-                        </span>
-                        <span class="type-label font-mono text-fg/65">${cert.date}</span>
-                    </div>
-                    <h3 class="type-title font-semibold text-fg">${cert.title}</h3>
-                    <p class="type-label text-fg/75">Issued by <span class="text-fg font-medium">${cert.issuer}</span></p>
-                    <p class="type-label text-fg/60 font-mono break-words pt-1">${cert.details}</p>
-                </div>
-
-                <div class="pt-4 border-t border-fg/15 flex items-center justify-between gap-2">
-                    <button data-cert-index="${index}" class="btn-fx view-cert-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-accent/50 hover:bg-accent hover:text-bg type-label font-mono font-medium text-accent transition-colors cursor-pointer">
-                        <i class="fas fa-eye"></i>
-                        <span>View Certificate</span>
-                    </button>
-
-                    <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="btn-fx w-10 h-10 rounded-lg border border-fg/20 hover:border-accent flex items-center justify-center type-label font-mono text-fg/75 hover:text-accent transition-colors">
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-        `).join("");
-
-        document.querySelectorAll(".view-cert-btn").forEach(btn => {
+    const wireViewButtons = (container, list) => {
+        container.querySelectorAll(".view-cert-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 const idx = parseInt(btn.getAttribute("data-cert-index"), 10);
                 btn.classList.add("is-success");
@@ -233,18 +176,142 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (icon) icon.className = "fas fa-eye";
                     if (label) label.textContent = "View Certificate";
                 }, 900);
-                openCertificateModal(filtered[idx]);
+                openCertificateModal(list[idx]);
             });
         });
-
-        if (animateFilter && typeof ScrollTrigger !== "undefined") {
-            ScrollTrigger.refresh();
-        }
     };
 
-    // Initial render
-    renderFilterButtons("All");
-    renderCertificates("All", false);
+    // Reusable renderer for dark & light certificate sections
+    const mountCertificateSection = ({ list, filtersEl, gridEl, theme }) => {
+        const isLight = theme === "light";
+        const counts = list.reduce((acc, cert) => {
+            acc[cert.category] = (acc[cert.category] || 0) + 1;
+            return acc;
+        }, {});
+        const categories = ["All", ...Object.keys(counts)];
+
+        const renderFilters = (active) => {
+            filtersEl.innerHTML = categories.map(cat => {
+                const count = cat === "All" ? list.length : counts[cat];
+                const isActive = cat === active;
+                const inactiveClass = isLight
+                    ? "bg-bg/5 text-bg border-bg/20 hover:border-bg hover:bg-bg hover:text-fg"
+                    : "bg-fg/5 text-fg/85 border-fg/20 hover:border-accent hover:text-accent";
+                const countClass = isActive
+                    ? "bg-bg/20 text-bg"
+                    : isLight ? "bg-bg/10 text-bg/75" : "bg-fg/10 text-fg/75";
+                return `
+                    <button data-category="${cat}" class="btn-fx filter-btn ${isActive ? "active" : inactiveClass} px-4 py-2 rounded-xl border type-label font-mono flex items-center gap-2">
+                        <span>${cat}</span>
+                        <span class="px-1.5 py-0.5 rounded-md ${countClass}">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            filtersEl.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const selected = btn.getAttribute("data-category");
+                    renderFilters(selected);
+                    renderCards(selected, true);
+                });
+            });
+        };
+
+        const renderCards = (selected, animateFilter = false) => {
+            const filtered = selected === "All"
+                ? list
+                : list.filter(c => c.category === selected);
+
+            gridEl.innerHTML = filtered.map((cert, index) => {
+                const cardClass = isLight
+                    ? "surface-card-light hover-card-light"
+                    : "surface-card hover-card";
+                const titleClass = isLight ? "text-bg" : "text-fg";
+                const dateClass = isLight ? "text-bg/65" : "text-fg/65";
+                const issuerWrapClass = isLight ? "text-bg/75" : "text-fg/75";
+                const detailsClass = isLight ? "text-bg/60" : "text-fg/60";
+                const dividerClass = isLight ? "border-bg/15" : "border-fg/15";
+                const viewBtnClass = isLight
+                    ? "bg-bg text-fg hover:bg-accent hover:text-bg"
+                    : "border border-accent/50 text-accent hover:bg-accent hover:text-bg";
+                const extBtnClass = isLight
+                    ? "border border-bg/20 text-bg/75 hover:bg-bg hover:text-fg"
+                    : "border border-fg/20 text-fg/75 hover:border-accent hover:text-accent";
+
+                return `
+                    <div style="${animateFilter ? `animation-delay: ${index * 24}ms` : ""}" class="${animateFilter ? "cert-card-animate" : "gsap-card"} ${cardClass} p-6 rounded-2xl flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2 pb-2">
+                                <span class="px-2.5 py-1 rounded-lg type-label font-mono font-semibold accent-tag">
+                                    ${cert.category}
+                                </span>
+                                <span class="type-label font-mono ${dateClass}">${cert.date}</span>
+                            </div>
+                            <h3 class="type-title font-semibold ${titleClass}">${cert.title}</h3>
+                            <p class="type-label ${issuerWrapClass}">Issued by <span class="${titleClass} font-semibold">${cert.issuer}</span></p>
+                            <p class="type-label ${detailsClass} font-mono break-words pt-1">${cert.details}</p>
+                        </div>
+
+                        <div class="pt-4 border-t ${dividerClass} flex items-center justify-between gap-2">
+                            <button data-cert-index="${index}" class="btn-fx view-cert-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-lg type-label font-mono font-medium transition-colors cursor-pointer ${viewBtnClass}">
+                                <i class="fas fa-eye"></i>
+                                <span>View Certificate</span>
+                            </button>
+
+                            <a href="${cert.fileUrl}" target="_blank" rel="noopener noreferrer" title="Open File in New Tab" class="btn-fx w-10 h-10 rounded-lg flex items-center justify-center type-label font-mono transition-colors ${extBtnClass}">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            wireViewButtons(gridEl, filtered);
+            if (animateFilter && typeof ScrollTrigger !== "undefined") {
+                ScrollTrigger.refresh();
+            }
+        };
+
+        renderFilters("All");
+        renderCards("All", false);
+    };
+
+    // 04. Self-Earned Certifications (empty state until user adds items in data.js)
+    if (selfEarnedCertificates.length === 0) {
+        selfCertCountPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent"></span><span>0 Earned</span>`;
+        selfCertFiltersContainer.classList.add("hidden");
+        selfCertGrid.className = "";
+        selfCertGrid.innerHTML = `
+            <div class="gsap-card rounded-2xl border border-dashed border-fg/25 bg-fg/[0.03] p-10 md:p-14 text-center space-y-4">
+                <div class="w-12 h-12 rounded-xl bg-accent/15 border border-accent/40 flex items-center justify-center text-accent type-title mx-auto">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <h3 class="type-title font-semibold text-fg">No self-earned certifications yet</h3>
+                <p class="type-body text-fg/65 max-w-xl mx-auto">
+                    This section is reserved for independent certifications earned outside university coursework. It will populate automatically as I complete them.
+                </p>
+            </div>
+        `;
+    } else {
+        selfCertCountPill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-accent"></span><span>${selfEarnedCertificates.length} Earned</span>`;
+        selfCertFiltersContainer.classList.remove("hidden");
+        selfCertFiltersContainer.classList.add("flex");
+        selfCertGrid.className = "grid sm:grid-cols-2 lg:grid-cols-3 gap-6";
+        mountCertificateSection({
+            list: selfEarnedCertificates,
+            filtersEl: selfCertFiltersContainer,
+            gridEl: selfCertGrid,
+            theme: "dark",
+        });
+    }
+
+    // 05. University-Required Certifications (24 PDFs on crisp alabaster band)
+    mountCertificateSection({
+        list: universityCertificates,
+        filtersEl: certFiltersContainer,
+        gridEl: certGrid,
+        theme: "light",
+    });
 
     // 6. POPULATE CONTACT & FOOTER (STRICTLY NO PHONE NUMBER)
     document.getElementById("contact-email").href = `mailto:${profile.email}`;

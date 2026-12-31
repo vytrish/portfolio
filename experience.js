@@ -159,8 +159,8 @@
                 return tex;
             };
 
-            const allCerts = (typeof portfolioData !== "undefined" && Array.isArray(portfolioData.certificates))
-                ? portfolioData.certificates
+            const allCerts = (typeof portfolioData !== "undefined")
+                ? (portfolioData.universityCertificates || portfolioData.selfEarnedCertificates || portfolioData.certificates || [])
                 : [];
             const preferred = ["NPTEL", "NASSCOM", "Red Hat", "Qlik", "MongoDB", "Celonis"];
             const chosen = preferred.map(cat => allCerts.find(c => c.category === cat)).filter(Boolean);

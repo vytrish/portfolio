@@ -55,7 +55,7 @@
                 <a href="#about" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">About</a>
                 <a href="#skills" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Skills</a>
                 <a href="#projects" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Projects</a>
-                <a href="#certifications" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Certifications</a>
+                <a href="#self-certifications" class="opacity-80 hover:opacity-100 hover:text-accent transition-colors">Certifications</a>
                 <a href="#contact" class="btn-fx px-4 py-2 rounded-lg accent-tag hover:opacity-90 font-semibold transition-opacity"><span>Contact</span></a>
             </nav>
 
@@ -70,7 +70,7 @@
             <a href="#about" class="block hover:text-accent transition-colors mobile-link">About</a>
             <a href="#skills" class="block hover:text-accent transition-colors mobile-link">Skills</a>
             <a href="#projects" class="block hover:text-accent transition-colors mobile-link">Projects</a>
-            <a href="#certifications" class="block hover:text-accent transition-colors mobile-link">Certifications</a>
+            <a href="#self-certifications" class="block hover:text-accent transition-colors mobile-link">Certifications</a>
             <a href="#contact" class="block text-accent font-semibold mobile-link">Contact Me</a>
         </div>
 
@@ -124,7 +124,7 @@
                 </div>
                 <div class="hero-stat p-4 rounded-xl bg-fg text-bg text-left">
                     <div id="stat-certs" class="type-title font-bold text-bg font-mono" data-count-target="24">0</div>
-                    <div class="type-label text-bg/65 mt-1 font-mono">Certificates</div>
+                    <div class="type-label text-bg/65 mt-1 font-mono">Uni Certificates</div>
                 </div>
                 <div class="hero-stat p-4 rounded-xl bg-fg text-bg text-left">
                     <div class="type-title font-bold text-bg font-mono">Elite+Silver</div>
@@ -243,19 +243,46 @@
         </div>
     </section>
 
-    <!-- Categorized Certifications Section (60% Solid Dark Band — 15.4:1 contrast) -->
-    <section id="certifications" class="py-24 px-6 bg-bg text-fg section-divider relative z-10">
+    <!-- Self-Earned Certifications Section (60% Solid Dark Band — Empty Until Earned) -->
+    <section id="self-certifications" class="py-24 px-6 bg-bg text-fg section-divider relative z-10">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
                 <div class="space-y-4">
                     <div class="reveal-item inline-flex items-center px-3 py-1.5 rounded-lg accent-tag font-mono type-label uppercase tracking-wider font-semibold">
-                        04 / Verified Credentials
+                        04 / Independent Learning
                     </div>
-                    <h2 class="reveal-item type-section font-bold text-fg">Certifications &amp; Industry Credentials</h2>
-                    <p class="reveal-item text-fg/65 type-lead max-w-2xl">Click any card to view the certificate document, or verify badges on Credly.</p>
+                    <h2 class="reveal-item type-section font-bold text-fg">Self-Earned Certifications</h2>
+                    <p class="reveal-item text-fg/70 type-lead max-w-2xl">Credentials pursued independently outside university curriculum requirements.</p>
                 </div>
-                <a id="cert-credly-btn" href="#" target="_blank" rel="noopener noreferrer" class="reveal-item btn-fx inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bg border border-fg/15 hover:border-accent type-label font-mono text-fg/85 hover:text-accent transition-colors self-start md:self-auto shrink-0">
-                    <i class="fas fa-award text-accent"></i>
+                <span id="self-cert-count-pill" class="reveal-item inline-flex items-center gap-2 px-4 py-2 rounded-full border border-fg/20 type-label font-mono text-fg/75 self-start md:self-auto shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                    <span>0 Earned</span>
+                </span>
+            </div>
+
+            <!-- Optional Category Filter Tabs (only shown once self-earned certs exist) -->
+            <div id="self-cert-filters" class="hidden flex-wrap gap-2 mb-10"></div>
+
+            <!-- Self-Earned Grid / Minimal Empty State -->
+            <div id="self-cert-grid">
+                <!-- Dynamically populated by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- University-Required Certifications Section (30% Solid Alabaster Band — 15.4:1 contrast) -->
+    <section id="certifications" class="py-24 px-6 bg-fg text-bg section-divider-light relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+                <div class="space-y-4">
+                    <div class="reveal-item inline-flex items-center px-3 py-1.5 rounded-lg accent-tag font-mono type-label uppercase tracking-wider font-semibold">
+                        05 / University Curriculum
+                    </div>
+                    <h2 class="reveal-item type-section font-bold text-bg">University-Required Certifications</h2>
+                    <p class="reveal-item text-bg/75 type-lead max-w-2xl">Certifications completed as part of my BCA Analytics curriculum. Click any card to view the certificate PDF, or verify badges on Credly.</p>
+                </div>
+                <a id="cert-credly-btn" href="#" target="_blank" rel="noopener noreferrer" class="reveal-item btn-fx inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bg text-fg hover:bg-accent hover:text-bg type-label font-mono transition-colors self-start md:self-auto shrink-0">
+                    <i class="fas fa-award"></i>
                     <span>Verify on Credly</span>
                     <i class="fas fa-external-link-alt"></i>
                 </a>
@@ -273,11 +300,11 @@
         </div>
     </section>
 
-    <!-- Privacy-First Contact Section (Day Arrival) -->
-    <section id="contact" class="py-24 px-6 bg-fg text-bg section-divider-light relative z-10">
-        <div class="max-w-4xl mx-auto text-center surface-card-light p-10 md:p-16 rounded-3xl space-y-6">
+    <!-- Privacy-First Contact Section (60% Solid Dark Outer, 30% Alabaster Card) -->
+    <section id="contact" class="py-24 px-6 bg-bg text-fg section-divider relative z-10">
+        <div class="max-w-4xl mx-auto text-center bg-fg text-bg p-10 md:p-16 rounded-3xl space-y-6">
             <div class="reveal-item inline-flex items-center px-3 py-1.5 rounded-lg accent-tag font-mono type-label uppercase tracking-wider font-semibold">
-                05 / What's Next
+                06 / What's Next
             </div>
             <h2 class="reveal-item type-section font-bold text-bg">Let's Build Something Together</h2>
             <p class="reveal-item text-bg/75 max-w-xl mx-auto type-lead">
