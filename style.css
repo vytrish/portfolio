@@ -1,92 +1,143 @@
 /* =========================================================
-   VYSHNAV M — EXECUTIVE DARK PORTFOLIO STYLES & ANIMATIONS
+   VYSHNAV M — MINIMAL PREMIUM DESIGN SYSTEM
+   Locked Tokens:
+     - 3 Colors: #0B0C0E (bg), #EAE6DF (fg), #C4A47C (accent)
+     - 2 Fonts:  Plus Jakarta Sans (sans), JetBrains Mono (mono)
+     - 1 Scale:  Major Third (1.25x) modular scale from 1rem
    ========================================================= */
 
-/* Custom Dark Scrollbar */
+:root {
+    /* 3 Locked Colors */
+    --bg: #0B0C0E;
+    --fg: #EAE6DF;
+    --accent: #C4A47C;
+
+    /* Derived Alpha Surfaces & Borders (strictly from the 3 colors) */
+    --surface: rgba(234, 230, 223, 0.03);
+    --surface-hover: rgba(234, 230, 223, 0.055);
+    --border: rgba(234, 230, 223, 0.10);
+    --border-strong: rgba(234, 230, 223, 0.18);
+    --border-accent: rgba(196, 164, 124, 0.45);
+    --fg-muted: rgba(234, 230, 223, 0.68);
+    --fg-subtle: rgba(234, 230, 223, 0.46);
+
+    /* 1 Locked Scaling Method — Major Third (1.25x) */
+    --step--1: 0.8rem;     /* 12.8px */
+    --step-0: 1rem;        /* 16.0px */
+    --step-1: 1.25rem;     /* 20.0px */
+    --step-2: 1.563rem;    /* 25.0px */
+    --step-3: 1.953rem;    /* 31.3px */
+    --step-4: 2.441rem;    /* 39.1px */
+    --step-5: 3.052rem;    /* 48.8px */
+    --step-6: 3.815rem;    /* 61.0px */
+}
+
+/* Base Reset */
+html {
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+}
+
+/* Custom Scrollbar (strictly 3 colors) */
 ::-webkit-scrollbar {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #090D16;
+    background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-    background: #1E293B;
+    background: rgba(234, 230, 223, 0.16);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #06B6D4;
+    background: var(--accent);
 }
 
-/* Subtle Ambient Glow Blobs */
-.ambient-glow {
+/* Whisper-subtle Editorial Ambient Lighting (accent color only) */
+.ambient-light {
     position: fixed;
-    width: 520px;
-    height: 520px;
-    border-radius: 9999px;
-    filter: blur(140px);
-    opacity: 0.12;
+    inset: 0;
     pointer-events: none;
     z-index: 0;
+    background:
+        radial-gradient(60% 45% at 50% -10%, rgba(196, 164, 124, 0.08), transparent 70%),
+        radial-gradient(40% 35% at 90% 95%, rgba(196, 164, 124, 0.04), transparent 70%);
 }
 
-.glow-1 {
-    top: -120px;
-    left: -120px;
-    background: radial-gradient(circle, #06b6d4, #3b82f6);
-}
-
-.glow-2 {
-    bottom: -150px;
-    right: -120px;
-    background: radial-gradient(circle, #6366f1, #06b6d4);
-}
-
-/* Glassmorphism Surface */
-.glass-card {
-    background: rgba(17, 24, 39, 0.72);
+/* Subtle Architectural Surface */
+.surface-card {
+    background: var(--surface);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(51, 65, 85, 0.55);
+    border: 1px solid var(--border);
 }
 
 /* Smooth Card Lift Micro-Interaction */
 .hover-card {
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.28s ease,
-                box-shadow 0.28s ease;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s ease,
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .hover-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(6, 182, 212, 0.45);
-    box-shadow: 0 16px 36px -12px rgba(6, 182, 212, 0.14);
+    transform: translateY(-4px);
+    border-color: var(--border-accent);
+    background: var(--surface-hover);
+    box-shadow: 0 20px 40px -20px rgba(11, 12, 14, 0.9);
+}
+
+/* Subtle Section Hairline */
+.section-divider {
+    border-top: 1px solid var(--border);
 }
 
 /* Certificate Filter Tab Buttons */
 .filter-btn {
-    transition: all 0.22s ease;
+    transition: background-color 0.22s ease,
+                color 0.22s ease,
+                border-color 0.22s ease;
+    cursor: pointer;
 }
 
 .filter-btn.active {
-    background: linear-gradient(135deg, #06b6d4, #2563eb);
-    color: #090D16;
-    font-weight: 700;
-    border-color: transparent;
-    box-shadow: 0 6px 20px -4px rgba(6, 182, 212, 0.35);
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    border-color: var(--accent);
 }
 
 /* Certificate Card Filtering Animation */
 @keyframes certFadeIn {
     0% {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
+        transform: translateY(10px);
     }
     100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
 .cert-card-animate {
     animation: certFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle Live Dot Pulse (accent color only) */
+@keyframes softPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.pulse-accent {
+    animation: softPulse 2.4s ease-in-out infinite;
 }
